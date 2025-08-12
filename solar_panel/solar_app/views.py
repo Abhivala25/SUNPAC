@@ -11,7 +11,7 @@ from .models import Category
 from .forms import CategoryForm
 from django.views.generic.edit import CreateView
 from django.urls import reverse_lazy , reverse
-from django.db.models import Q
+from django.db.models import Q, Sum
 from django.shortcuts import redirect
 import random
 from django.core.mail import send_mail
@@ -519,6 +519,14 @@ def custom_admin_required(view_func):
 def adminpage(request):
     users = User.objects.all()
     category_list = Category.objects.all()
+    
+    # Dashboard data
+    total_users = User.objects.count()
+    total_products = Category.objects.count()
+    total_orders = Invoice.objects.count()
+    total_revenue = sum(invoice.total for invoice in Invoice.objects.all())
+    recent_invoices = Invoice.objects.all().order_by('-date', '-time')[:5]
+    
     if request.method == 'POST':
        
         pimg = request.FILES.get('pimg')
@@ -578,7 +586,18 @@ def adminpage(request):
         category.save()
 
         return redirect('adminpage') 
-    return render(request, 'adminpage.html', {'users': users , 'category_list': category_list})
+    
+    context = {
+        'users': users, 
+        'category_list': category_list,
+        'show_dashboard': True,
+        'total_users': total_users,
+        'total_products': total_products,
+        'total_orders': total_orders,
+        'total_revenue': total_revenue,
+        'recent_invoices': recent_invoices
+    }
+    return render(request, 'adminpage.html', context)
 
 def delete_user(request):
    
@@ -631,11 +650,41 @@ def  aboutus_page(request):
 
 def  admin_user(request):
      users = User.objects.all()
-     return render(request, 'admin_user.html', {'users': users})
+     total_users = users.count()
+     admin_count = users.filter(is_admin=True).count()
+     regular_count = total_users - admin_count
+     recent_users = users.order_by('-id')[:5]
+     return render(request, 'admin_user.html', {
+         'users': users,
+         'total_users': total_users,
+         'admin_count': admin_count,
+         'regular_count': regular_count,
+         'recent_users': recent_users,
+     })
  
 def  admin_category(request):
      category_list = Category.objects.all()
-     return render(request, 'admin_category.html', {'category_list': category_list})
+     total_products = category_list.count()
+     solar_panel_count = Category.objects.filter(solar_panel=True).count()
+     solar_heater_count = Category.objects.filter(solar_heater=True).count()
+     inverter_count = Category.objects.filter(inverter=True).count()
+     solar_cooker_count = Category.objects.filter(solar_cooker=True).count()
+     luminous_count = Category.objects.filter(luminous=True).count()
+     loom_count = Category.objects.filter(loom=True).count()
+     hi_mo_count = Category.objects.filter(hi_mo=True).count()
+
+     context = {
+         'category_list': category_list,
+         'total_products': total_products,
+         'solar_panel_count': solar_panel_count,
+         'solar_heater_count': solar_heater_count,
+         'inverter_count': inverter_count,
+         'solar_cooker_count': solar_cooker_count,
+         'luminous_count': luminous_count,
+         'loom_count': loom_count,
+         'hi_mo_count': hi_mo_count,
+     }
+     return render(request, 'admin_category.html', context)
 
 
 def  privacy(request):
@@ -833,7 +882,19 @@ def cart_added(request):
 
 def admin_invoice(request):
     invoice_list = Invoice.objects.all().order_by('-date', '-time')  # Show latest first
-    return render(request, 'admin_invoice.html', {'invoice_list': invoice_list})
+    aggregates = Invoice.objects.aggregate(total_revenue=Sum('total'))
+    total_revenue = aggregates.get('total_revenue') or 0
+    pending_count = Invoice.objects.filter(status__iexact='Pending').count()
+    delivered_count = Invoice.objects.filter(status__iexact='Delivered').count()
+    cancelled_count = Invoice.objects.filter(status__iexact='Cancelled').count()
+
+    return render(request, 'admin_invoice.html', {
+        'invoice_list': invoice_list,
+        'total_revenue': total_revenue,
+        'pending_count': pending_count,
+        'delivered_count': delivered_count,
+        'cancelled_count': cancelled_count,
+    })
 
 @csrf_exempt
 def reset_invoice(request):

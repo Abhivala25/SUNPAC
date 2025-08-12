@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{% static 'admin_dashboard.css' %}">
+    <title>SunPac Admin Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="main">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="logo-section">
+                <img src="{% static 'logo/logo2.svg' %}" alt="SunPac Logo" class="logo">
+                <h2>Admin Panel</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="/adminpage/" class="nav-item {% if request.path == '/adminpage/' %}active{% endif %}">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Insert Product</span>
+                </a>
+                <a href="/admin_user/" class="nav-item {% if request.path == '/admin_user/' %}active{% endif %}">
+                    <i class="fas fa-users"></i>
+                    <span>User Records</span>
+                </a>
+                <a href="/admin_category/" class="nav-item {% if request.path == '/admin_category/' %}active{% endif %}">
+                    <i class="fas fa-box"></i>
+                    <span>Product Records</span>
+                </a>
+                <a href="/admin_invoice/" class="nav-item {% if request.path == '/admin_invoice/' %}active{% endif %}">
+                    <i class="fas fa-file-invoice"></i>
+                    <span>Invoice Records</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="/home2/" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Back to Website</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+                    <p>{% block page_subtitle %}Welcome to SunPac Admin Panel{% endblock %}</p>
+                </div>
+                <div class="header-right">
+                    <div class="admin-info">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Stats Cards -->
+            {% if show_dashboard %}
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon users">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Total Users</h3>
+                        <p class="stat-number">{{ total_users|default:"0" }}</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> +12% this month
+                        </span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon products">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Total Products</h3>
+                        <p class="stat-number">{{ total_products|default:"0" }}</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> +8% this month
+                        </span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orders">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Total Orders</h3>
+                        <p class="stat-number">{{ total_orders|default:"0" }}</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> +15% this month
+                        </span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon revenue">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Total Revenue</h3>
+                        <p class="stat-number">₹{{ total_revenue|default:"0" }}</p>
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> +22% this month
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Section -->
+            <div class="activity-section">
+                <div class="recent-orders">
+                    <h3><i class="fas fa-clock"></i> Recent Orders</h3>
+                    <div class="order-list">
+                        {% for invoice in recent_invoices|slice:":5" %}
+                        <div class="order-item">
+                            <div class="order-info">
+                                <h4>{{ invoice.title }}</h4>
+                                <p>{{ invoice.name }} - ₹{{ invoice.total }}</p>
+                                <span class="order-date">{{ invoice.date }}</span>
+                            </div>
+                            <div class="order-status {{ invoice.status|lower }}">
+                                {{ invoice.status|default:"Pending" }}
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p class="no-data">No recent orders</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                    <div class="action-buttons">
+                        <a href="/adminpage/" class="action-btn">
+                            <i class="fas fa-plus"></i>
+                            Add Product
+                        </a>
+                        <a href="/admin_user/" class="action-btn">
+                            <i class="fas fa-user-plus"></i>
+                            Manage Users
+                        </a>
+                        <a href="/admin_category/" class="action-btn">
+                            <i class="fas fa-edit"></i>
+                            Edit Products
+                        </a>
+                        <a href="/admin_invoice/" class="action-btn">
+                            <i class="fas fa-file-alt"></i>
+                            View Invoices
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Page Specific Content -->
+            <div class="page-content">
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animate stats on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate stat numbers
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const finalValue = stat.textContent;
+                const numericValue = parseInt(finalValue.replace(/[^\d]/g, ''));
+                if (!isNaN(numericValue)) {
+                    animateNumber(stat, 0, numericValue, 2000);
+                }
+            });
+
+            // Add hover effects to stat cards
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Add click effects to nav items
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+
+        function animateNumber(element, start, end, duration) {
+            const startTime = performance.now();
+            const difference = end - start;
+            
+            function updateNumber(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                const current = Math.floor(start + (difference * progress));
+                element.textContent = element.textContent.replace(/\d+/, current);
+                
+                if (progress < 1) {
+                    requestAnimationFrame(updateNumber);
+                }
+            }
+            
+            requestAnimationFrame(updateNumber);
+        }
+
+        // Real-time updates simulation
+        setInterval(() => {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const currentValue = parseInt(stat.textContent.replace(/[^\d]/g, ''));
+                if (!isNaN(currentValue)) {
+                    const increment = Math.floor(Math.random() * 5) + 1;
+                    stat.textContent = stat.textContent.replace(/\d+/, currentValue + increment);
+                }
+            });
+        }, 10000); // Update every 10 seconds
+    </script>
+</body>
+</html>

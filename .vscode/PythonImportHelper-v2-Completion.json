@@ -8,6 +8,14 @@
         "documentation": {}
     },
     {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
         "label": "os",
         "kind": 6,
         "isExtraImport": true,
@@ -300,6 +308,14 @@
         "documentation": {}
     },
     {
+        "label": "Sum",
+        "importPath": "django.db.models",
+        "description": "django.db.models",
+        "isExtraImport": true,
+        "detail": "django.db.models",
+        "documentation": {}
+    },
+    {
         "label": "random",
         "kind": 6,
         "isExtraImport": true,
@@ -467,6 +483,87 @@
         "description": "env.Scripts.activate_this",
         "peekOfCode": "sys.prefix = base",
         "detail": "env.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "bin_dir",
+        "kind": 5,
+        "importPath": "solar_panel.env.Scripts.activate_this",
+        "description": "solar_panel.env.Scripts.activate_this",
+        "peekOfCode": "bin_dir = os.path.dirname(abs_file)\nbase = bin_dir[: -len(\"Scripts\") - 1]  # strip away the bin part from the __file__, plus the path separator\n# prepend bin to PATH (this file is inside the bin directory)\nos.environ[\"PATH\"] = os.pathsep.join([bin_dir, *os.environ.get(\"PATH\", \"\").split(os.pathsep)])\nos.environ[\"VIRTUAL_ENV\"] = base  # virtual env is right above bin directory\nos.environ[\"VIRTUAL_ENV_PROMPT\"] = \"\" or os.path.basename(base)  # noqa: SIM222\n# add the virtual environments libraries to the host python import mechanism\nprev_length = len(sys.path)\nfor lib in \"..\\\\Lib\\\\site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))",
+        "detail": "solar_panel.env.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "base",
+        "kind": 5,
+        "importPath": "solar_panel.env.Scripts.activate_this",
+        "description": "solar_panel.env.Scripts.activate_this",
+        "peekOfCode": "base = bin_dir[: -len(\"Scripts\") - 1]  # strip away the bin part from the __file__, plus the path separator\n# prepend bin to PATH (this file is inside the bin directory)\nos.environ[\"PATH\"] = os.pathsep.join([bin_dir, *os.environ.get(\"PATH\", \"\").split(os.pathsep)])\nos.environ[\"VIRTUAL_ENV\"] = base  # virtual env is right above bin directory\nos.environ[\"VIRTUAL_ENV_PROMPT\"] = \"\" or os.path.basename(base)  # noqa: SIM222\n# add the virtual environments libraries to the host python import mechanism\nprev_length = len(sys.path)\nfor lib in \"..\\\\Lib\\\\site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))\n    site.addsitedir(path.decode(\"utf-8\") if \"\" else path)",
+        "detail": "solar_panel.env.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "os.environ[\"PATH\"]",
+        "kind": 5,
+        "importPath": "solar_panel.env.Scripts.activate_this",
+        "description": "solar_panel.env.Scripts.activate_this",
+        "peekOfCode": "os.environ[\"PATH\"] = os.pathsep.join([bin_dir, *os.environ.get(\"PATH\", \"\").split(os.pathsep)])\nos.environ[\"VIRTUAL_ENV\"] = base  # virtual env is right above bin directory\nos.environ[\"VIRTUAL_ENV_PROMPT\"] = \"\" or os.path.basename(base)  # noqa: SIM222\n# add the virtual environments libraries to the host python import mechanism\nprev_length = len(sys.path)\nfor lib in \"..\\\\Lib\\\\site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))\n    site.addsitedir(path.decode(\"utf-8\") if \"\" else path)\nsys.path[:] = sys.path[prev_length:] + sys.path[0:prev_length]\nsys.real_prefix = sys.prefix",
+        "detail": "solar_panel.env.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "os.environ[\"VIRTUAL_ENV\"]",
+        "kind": 5,
+        "importPath": "solar_panel.env.Scripts.activate_this",
+        "description": "solar_panel.env.Scripts.activate_this",
+        "peekOfCode": "os.environ[\"VIRTUAL_ENV\"] = base  # virtual env is right above bin directory\nos.environ[\"VIRTUAL_ENV_PROMPT\"] = \"\" or os.path.basename(base)  # noqa: SIM222\n# add the virtual environments libraries to the host python import mechanism\nprev_length = len(sys.path)\nfor lib in \"..\\\\Lib\\\\site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))\n    site.addsitedir(path.decode(\"utf-8\") if \"\" else path)\nsys.path[:] = sys.path[prev_length:] + sys.path[0:prev_length]\nsys.real_prefix = sys.prefix\nsys.prefix = base",
+        "detail": "solar_panel.env.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "os.environ[\"VIRTUAL_ENV_PROMPT\"]",
+        "kind": 5,
+        "importPath": "solar_panel.env.Scripts.activate_this",
+        "description": "solar_panel.env.Scripts.activate_this",
+        "peekOfCode": "os.environ[\"VIRTUAL_ENV_PROMPT\"] = \"\" or os.path.basename(base)  # noqa: SIM222\n# add the virtual environments libraries to the host python import mechanism\nprev_length = len(sys.path)\nfor lib in \"..\\\\Lib\\\\site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))\n    site.addsitedir(path.decode(\"utf-8\") if \"\" else path)\nsys.path[:] = sys.path[prev_length:] + sys.path[0:prev_length]\nsys.real_prefix = sys.prefix\nsys.prefix = base",
+        "detail": "solar_panel.env.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "prev_length",
+        "kind": 5,
+        "importPath": "solar_panel.env.Scripts.activate_this",
+        "description": "solar_panel.env.Scripts.activate_this",
+        "peekOfCode": "prev_length = len(sys.path)\nfor lib in \"..\\\\Lib\\\\site-packages\".split(os.pathsep):\n    path = os.path.realpath(os.path.join(bin_dir, lib))\n    site.addsitedir(path.decode(\"utf-8\") if \"\" else path)\nsys.path[:] = sys.path[prev_length:] + sys.path[0:prev_length]\nsys.real_prefix = sys.prefix\nsys.prefix = base",
+        "detail": "solar_panel.env.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "sys.path[:]",
+        "kind": 5,
+        "importPath": "solar_panel.env.Scripts.activate_this",
+        "description": "solar_panel.env.Scripts.activate_this",
+        "peekOfCode": "sys.path[:] = sys.path[prev_length:] + sys.path[0:prev_length]\nsys.real_prefix = sys.prefix\nsys.prefix = base",
+        "detail": "solar_panel.env.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "sys.real_prefix",
+        "kind": 5,
+        "importPath": "solar_panel.env.Scripts.activate_this",
+        "description": "solar_panel.env.Scripts.activate_this",
+        "peekOfCode": "sys.real_prefix = sys.prefix\nsys.prefix = base",
+        "detail": "solar_panel.env.Scripts.activate_this",
+        "documentation": {}
+    },
+    {
+        "label": "sys.prefix",
+        "kind": 5,
+        "importPath": "solar_panel.env.Scripts.activate_this",
+        "description": "solar_panel.env.Scripts.activate_this",
+        "peekOfCode": "sys.prefix = base",
+        "detail": "solar_panel.env.Scripts.activate_this",
         "documentation": {}
     },
     {
@@ -735,7 +832,7 @@
         "kind": 2,
         "importPath": "solar_panel.solar_app.views",
         "description": "solar_panel.solar_app.views",
-        "peekOfCode": "def adminpage(request):\n    users = User.objects.all()\n    category_list = Category.objects.all()\n    if request.method == 'POST':\n        pimg = request.FILES.get('pimg')\n        price = request.POST.get('price')\n        wattage = request.POST.get('wattage')\n        voltage = request.POST.get('voltage')\n        warrenty = request.POST.get('warrenty')\n        title = request.POST.get('title')",
+        "peekOfCode": "def adminpage(request):\n    users = User.objects.all()\n    category_list = Category.objects.all()\n    # Dashboard data\n    total_users = User.objects.count()\n    total_products = Category.objects.count()\n    total_orders = Invoice.objects.count()\n    total_revenue = sum(invoice.total for invoice in Invoice.objects.all())\n    recent_invoices = Invoice.objects.all().order_by('-date', '-time')[:5]\n    if request.method == 'POST':",
         "detail": "solar_panel.solar_app.views",
         "documentation": {}
     },
@@ -770,12 +867,12 @@
         "label": {
             "name": "",
             "kind": 2,
-            "peekOfCode": "def  aboutus_page(request):\n    return render(request, 'aboutus_page.html')\ndef  admin_user(request):\n     users = User.objects.all()\n     return render(request, 'admin_user.html', {'users': users})\ndef  admin_category(request):\n     category_list = Category.objects.all()\n     return render(request, 'admin_category.html', {'category_list': category_list})\ndef  privacy(request):\n    return render(request, 'privacy.html')"
+            "peekOfCode": "def  aboutus_page(request):\n    return render(request, 'aboutus_page.html')\ndef  admin_user(request):\n     users = User.objects.all()\n     total_users = users.count()\n     admin_count = users.filter(is_admin=True).count()\n     regular_count = total_users - admin_count\n     recent_users = users.order_by('-id')[:5]\n     return render(request, 'admin_user.html', {\n         'users': users,"
         },
         "kind": 2,
         "importPath": "solar_panel.solar_app.views",
         "description": "solar_panel.solar_app.views",
-        "peekOfCode": "def  aboutus_page(request):\n    return render(request, 'aboutus_page.html')\ndef  admin_user(request):\n     users = User.objects.all()\n     return render(request, 'admin_user.html', {'users': users})\ndef  admin_category(request):\n     category_list = Category.objects.all()\n     return render(request, 'admin_category.html', {'category_list': category_list})\ndef  privacy(request):\n    return render(request, 'privacy.html')",
+        "peekOfCode": "def  aboutus_page(request):\n    return render(request, 'aboutus_page.html')\ndef  admin_user(request):\n     users = User.objects.all()\n     total_users = users.count()\n     admin_count = users.filter(is_admin=True).count()\n     regular_count = total_users - admin_count\n     recent_users = users.order_by('-id')[:5]\n     return render(request, 'admin_user.html', {\n         'users': users,",
         "detail": "solar_panel.solar_app.views",
         "documentation": {}
     },
@@ -783,12 +880,12 @@
         "label": {
             "name": "",
             "kind": 2,
-            "peekOfCode": "def  admin_user(request):\n     users = User.objects.all()\n     return render(request, 'admin_user.html', {'users': users})\ndef  admin_category(request):\n     category_list = Category.objects.all()\n     return render(request, 'admin_category.html', {'category_list': category_list})\ndef  privacy(request):\n    return render(request, 'privacy.html')\ndef  payment_page(request, category_id):\n    price = request.GET.get('price')"
+            "peekOfCode": "def  admin_user(request):\n     users = User.objects.all()\n     total_users = users.count()\n     admin_count = users.filter(is_admin=True).count()\n     regular_count = total_users - admin_count\n     recent_users = users.order_by('-id')[:5]\n     return render(request, 'admin_user.html', {\n         'users': users,\n         'total_users': total_users,\n         'admin_count': admin_count,"
         },
         "kind": 2,
         "importPath": "solar_panel.solar_app.views",
         "description": "solar_panel.solar_app.views",
-        "peekOfCode": "def  admin_user(request):\n     users = User.objects.all()\n     return render(request, 'admin_user.html', {'users': users})\ndef  admin_category(request):\n     category_list = Category.objects.all()\n     return render(request, 'admin_category.html', {'category_list': category_list})\ndef  privacy(request):\n    return render(request, 'privacy.html')\ndef  payment_page(request, category_id):\n    price = request.GET.get('price')",
+        "peekOfCode": "def  admin_user(request):\n     users = User.objects.all()\n     total_users = users.count()\n     admin_count = users.filter(is_admin=True).count()\n     regular_count = total_users - admin_count\n     recent_users = users.order_by('-id')[:5]\n     return render(request, 'admin_user.html', {\n         'users': users,\n         'total_users': total_users,\n         'admin_count': admin_count,",
         "detail": "solar_panel.solar_app.views",
         "documentation": {}
     },
@@ -796,12 +893,12 @@
         "label": {
             "name": "",
             "kind": 2,
-            "peekOfCode": "def  admin_category(request):\n     category_list = Category.objects.all()\n     return render(request, 'admin_category.html', {'category_list': category_list})\ndef  privacy(request):\n    return render(request, 'privacy.html')\ndef  payment_page(request, category_id):\n    price = request.GET.get('price')\n    user_id = request.session.get('user_id')\n    category = get_object_or_404(Category, id=category_id)\n    return render(request, 'payment_page.html', {'category': category})"
+            "peekOfCode": "def  admin_category(request):\n     category_list = Category.objects.all()\n     total_products = category_list.count()\n     solar_panel_count = Category.objects.filter(solar_panel=True).count()\n     solar_heater_count = Category.objects.filter(solar_heater=True).count()\n     inverter_count = Category.objects.filter(inverter=True).count()\n     solar_cooker_count = Category.objects.filter(solar_cooker=True).count()\n     luminous_count = Category.objects.filter(luminous=True).count()\n     loom_count = Category.objects.filter(loom=True).count()\n     hi_mo_count = Category.objects.filter(hi_mo=True).count()"
         },
         "kind": 2,
         "importPath": "solar_panel.solar_app.views",
         "description": "solar_panel.solar_app.views",
-        "peekOfCode": "def  admin_category(request):\n     category_list = Category.objects.all()\n     return render(request, 'admin_category.html', {'category_list': category_list})\ndef  privacy(request):\n    return render(request, 'privacy.html')\ndef  payment_page(request, category_id):\n    price = request.GET.get('price')\n    user_id = request.session.get('user_id')\n    category = get_object_or_404(Category, id=category_id)\n    return render(request, 'payment_page.html', {'category': category})",
+        "peekOfCode": "def  admin_category(request):\n     category_list = Category.objects.all()\n     total_products = category_list.count()\n     solar_panel_count = Category.objects.filter(solar_panel=True).count()\n     solar_heater_count = Category.objects.filter(solar_heater=True).count()\n     inverter_count = Category.objects.filter(inverter=True).count()\n     solar_cooker_count = Category.objects.filter(solar_cooker=True).count()\n     luminous_count = Category.objects.filter(luminous=True).count()\n     loom_count = Category.objects.filter(loom=True).count()\n     hi_mo_count = Category.objects.filter(hi_mo=True).count()",
         "detail": "solar_panel.solar_app.views",
         "documentation": {}
     },
@@ -939,7 +1036,7 @@
         "kind": 2,
         "importPath": "solar_panel.solar_app.views",
         "description": "solar_panel.solar_app.views",
-        "peekOfCode": "def cart_added(request):\n    return render(request, 'cart_added.html')\n# def clear(request):\n#     return redirect(request, 'ordered_item.html',{'orders':orders})\ndef admin_invoice(request):\n    invoice_list = Invoice.objects.all().order_by('-date', '-time')  # Show latest first\n    return render(request, 'admin_invoice.html', {'invoice_list': invoice_list})\n@csrf_exempt\ndef reset_invoice(request):\n    if request.method == 'POST':",
+        "peekOfCode": "def cart_added(request):\n    return render(request, 'cart_added.html')\n# def clear(request):\n#     return redirect(request, 'ordered_item.html',{'orders':orders})\ndef admin_invoice(request):\n    invoice_list = Invoice.objects.all().order_by('-date', '-time')  # Show latest first\n    aggregates = Invoice.objects.aggregate(total_revenue=Sum('total'))\n    total_revenue = aggregates.get('total_revenue') or 0\n    pending_count = Invoice.objects.filter(status__iexact='Pending').count()\n    delivered_count = Invoice.objects.filter(status__iexact='Delivered').count()",
         "detail": "solar_panel.solar_app.views",
         "documentation": {}
     },
@@ -948,7 +1045,7 @@
         "kind": 2,
         "importPath": "solar_panel.solar_app.views",
         "description": "solar_panel.solar_app.views",
-        "peekOfCode": "def admin_invoice(request):\n    invoice_list = Invoice.objects.all().order_by('-date', '-time')  # Show latest first\n    return render(request, 'admin_invoice.html', {'invoice_list': invoice_list})\n@csrf_exempt\ndef reset_invoice(request):\n    if request.method == 'POST':\n        Invoice.objects.all().delete()\n    return redirect('admin_invoice')\n@csrf_exempt\ndef delete_invoice(request):",
+        "peekOfCode": "def admin_invoice(request):\n    invoice_list = Invoice.objects.all().order_by('-date', '-time')  # Show latest first\n    aggregates = Invoice.objects.aggregate(total_revenue=Sum('total'))\n    total_revenue = aggregates.get('total_revenue') or 0\n    pending_count = Invoice.objects.filter(status__iexact='Pending').count()\n    delivered_count = Invoice.objects.filter(status__iexact='Delivered').count()\n    cancelled_count = Invoice.objects.filter(status__iexact='Cancelled').count()\n    return render(request, 'admin_invoice.html', {\n        'invoice_list': invoice_list,\n        'total_revenue': total_revenue,",
         "detail": "solar_panel.solar_app.views",
         "documentation": {}
     },

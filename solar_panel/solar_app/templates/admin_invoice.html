@@ -1,81 +1,1029 @@
-<!DOCTYPE html>
+{% extends 'admin_dashboard.html' %}
 {% load static %}
-<html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" type="text/css" href="{% static 'admin_invoice.css' %}" />
-    <title>Admin Invoice Records</title>
-</head>
-<body>
-  <div class="main">
-    <div class="leftt">
-        <div class="button">
-            <img src="{% static 'logo/logo2.svg' %}" alt="" class="profile" />
-            <a href="/adminpage/"><input type="submit" value="Insert product" /></a>
-            <a href="/admin_user/"><input type="submit" value="User Records" /></a>
-            <a href="/admin_category/"><input type="submit" value="Product Records" /></a>
-            <a href="/admin_invoice/"><input type="submit" value="Invoice Records" /></a>
+
+{% block page_title %}Invoice Management{% endblock %}
+{% block page_subtitle %}Track and manage customer invoices and orders{% endblock %}
+
+{% block content %}
+<div class="invoice-management-section">
+    <div class="section-header">
+        <h2><i class="fas fa-file-invoice"></i> Invoice Records</h2>
+        <div class="header-actions">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="invoiceSearch" placeholder="Search invoices...">
+            </div>
+            <div class="filter-options">
+                <select id="statusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+                <select id="dateFilter">
+                    <option value="">All Dates</option>
+                    <option value="today">Today</option>
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
+                </select>
+            </div>
         </div>
     </div>
 
-    <div class="category">
-        <table border="1">
+    <!-- Invoice Statistics -->
+    <div class="invoice-stats">
+        <div class="stat-item">
+            <div class="stat-icon">
+                <i class="fas fa-file-invoice"></i>
+            </div>
+            <div class="stat-info">
+                <h3>Total Invoices</h3>
+                <p>{{ invoice_list|length }}</p>
+            </div>
+        </div>
+        
+        <div class="stat-item">
+            <div class="stat-icon">
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="stat-info">
+                <h3>Total Revenue</h3>
+                <p>₹{{ total_revenue|default:"0" }}</p>
+            </div>
+        </div>
+        
+        <div class="stat-item">
+            <div class="stat-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+                <h3>Pending Orders</h3>
+                <p>{{ pending_count|default:"0" }}</p>
+            </div>
+        </div>
+        
+        <div class="stat-item">
+            <div class="stat-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-info">
+                <h3>Delivered</h3>
+                <p>{{ delivered_count|default:"0" }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice Table -->
+    <div class="table-container">
+        <table id="invoiceTable">
             <thead>
                 <tr>
                     <th>Invoice ID</th>
-                    <th>Date</th>
-                    <th>Time</th>
-                    <th>Name</th>
-                    <th>Phone</th>
-                    <th>City</th>
-                    <th>Address</th>
-                    <th>Title</th>
-                    <th>Price</th>
-                    <th>Discount 10%</th>
-                    <th>Discount 20%</th>
-                    <th>Discount 30%</th>
-                    <th>GSTIN</th>
-                    <th>Total</th>
-                    <th>Arrival Time</th>
+                    <th>Customer Info</th>
+                    <th>Product Details</th>
+                    <th>Payment</th>
+                    <th>Date & Time</th>
                     <th>Status</th>
-                    <th>
-                        <form method="POST" action="{% url 'reset_invoice' %}">
-                            {% csrf_token %}
-                            <button type="submit" name="btn_reset">Reset</button>
-                        </form>
-                    </th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
                 {% for invoice in invoice_list %}
                 <form method="POST" action="{% url 'delete_invoice' %}">
                     {% csrf_token %}
-                    <input type="hidden" name="invoice_id" value="{{ invoice.id }}" />
-                    <tr>
-                        <td>{{ invoice.invoice_id }}</td>
-                        <td>{{ invoice.date }}</td>
-                        <td>{{ invoice.time }}</td>
-                        <td>{{ invoice.name }}</td>
-                        <td>{{ invoice.phone }}</td>
-                        <td>{{ invoice.city }}</td>
-                        <td>{{ invoice.address }}</td>
-                        <td>{{ invoice.title }}</td>
-                        <td>{{ invoice.price }}</td>
-                        <td>{% if invoice.discount_10 %}Yes{% else %}No{% endif %}</td>
-                        <td>{% if invoice.discount_20 %}Yes{% else %}No{% endif %}</td>
-                        <td>{% if invoice.discount_30 %}Yes{% else %}No{% endif %}</td>
-                        <td>{{ invoice.gstin }}</td>
-                        <td>{{ invoice.total }}</td>
-                        <td>{{ invoice.arrival_time }}</td>
-                        <td>{{ invoice.status }}</td>
-                        <td><button type="submit" name="btn">Delete</button></td>
+                    <tr class="invoice-row" data-status="{{ invoice.status|lower|default:'pending' }}">
+                        <input type="hidden" name="invoice_id" value="{{ invoice.id }}" />
+                        <td class="invoice-id">
+                            <span class="id-number">{{ invoice.invoice_id }}</span>
+                            <small class="gstin">GST: {{ invoice.gstin }}</small>
+                        </td>
+                        <td class="customer-info">
+                            <div class="customer-details">
+                                <h4>{{ invoice.name }}</h4>
+                                <p class="contact-info">
+                                    <i class="fas fa-phone"></i> {{ invoice.phone }}
+                                </p>
+                                <p class="location">
+                                    <i class="fas fa-map-marker-alt"></i> {{ invoice.city }}
+                                </p>
+                                <p class="address">{{ invoice.address|truncatechars:40 }}</p>
+                            </div>
+                        </td>
+                        <td class="product-details">
+                            <div class="product-info">
+                                <h4>{{ invoice.title }}</h4>
+                                <div class="price-breakdown">
+                                    <span class="base-price">Base: ₹{{ invoice.price }}</span>
+                                    {% if invoice.discount_10 or invoice.discount_20 or invoice.discount_30 %}
+                                        <span class="discount-applied">
+                                            {% if invoice.discount_10 %}10% OFF{% elif invoice.discount_20 %}20% OFF{% elif invoice.discount_30 %}30% OFF{% endif %}
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </td>
+                        <td class="payment-info">
+                            <div class="payment-details">
+                                <span class="total-amount">₹{{ invoice.total }}</span>
+                                <div class="payment-status">
+                                    <span class="status-badge paid">
+                                        <i class="fas fa-check"></i> Paid
+                                    </span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="date-time">
+                            <div class="datetime-info">
+                                <span class="date">{{ invoice.date|date:"d M Y" }}</span>
+                                <span class="time">{{ invoice.time|time:"H:i" }}</span>
+                                {% if invoice.arrival_time %}
+                                    <small class="arrival">Arrival: {{ invoice.arrival_time }}</small>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td class="order-status">
+                            <div class="status-indicator">
+                                {% if invoice.status %}
+                                    <span class="status-badge {{ invoice.status|lower }}">
+                                        {% if invoice.status == 'Delivered' %}
+                                            <i class="fas fa-check-circle"></i> Delivered
+                                        {% elif invoice.status == 'Pending' %}
+                                            <i class="fas fa-clock"></i> Pending
+                                        {% elif invoice.status == 'Cancelled' %}
+                                            <i class="fas fa-times-circle"></i> Cancelled
+                                        {% else %}
+                                            <i class="fas fa-info-circle"></i> {{ invoice.status }}
+                                        {% endif %}
+                                    </span>
+                                {% else %}
+                                    <span class="status-badge pending">
+                                        <i class="fas fa-clock"></i> Pending
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td class="invoice-actions">
+                            <div class="action-buttons">
+                                <button type="button" class="view-btn" title="View Invoice" onclick="viewInvoiceDetails('{{ invoice.invoice_id }}')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button type="button" class="edit-btn" title="Edit Status">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button type="submit" class="delete-btn" title="Delete Invoice" onclick="return confirm('Are you sure you want to delete this invoice?')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
                     </tr>
                 </form>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="no-data">
+                        <i class="fas fa-file-invoice"></i>
+                        <p>No invoices found in the system.</p>
+                        <small>Invoices will appear here when customers place orders.</small>
+                    </td>
+                </tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
-  </div>
-</body>
-</html>
+
+    <!-- Reset All Invoices Button -->
+    <div class="reset-section">
+        <form method="POST" action="{% url 'reset_invoice' %}">
+            {% csrf_token %}
+            <button type="submit" name="btn_reset" class="reset-all-btn">
+                <i class="fas fa-refresh"></i>
+                Reset All Invoices
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Invoice Details Modal -->
+<div id="invoiceModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Invoice Details</h3>
+            <span class="close">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div id="modalContent">
+                <!-- Invoice details will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Invoice Management Specific Styles */
+.invoice-management-section {
+    margin-bottom: 40px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.section-header h2 {
+    color: #33A083;
+    display: flex;
+    align-items: center;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.section-header h2 i {
+    margin-right: 15px;
+    font-size: 1.5rem;
+}
+
+.header-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-box i {
+    position: absolute;
+    left: 15px;
+    color: #ccc;
+    z-index: 1;
+}
+
+.search-box input {
+    padding: 12px 15px 12px 45px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(51, 160, 131, 0.3);
+    border-radius: 25px;
+    color: #fff;
+    font-size: 0.9rem;
+    width: 250px;
+    transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: #33A083;
+    box-shadow: 0 0 20px rgba(51, 160, 131, 0.3);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.filter-options {
+    display: flex;
+    gap: 15px;
+}
+
+.filter-options select {
+    padding: 12px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(51, 160, 131, 0.3);
+    border-radius: 25px;
+    color: #fff;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-options select:focus {
+    outline: none;
+    border-color: #33A083;
+    box-shadow: 0 0 20px rgba(51, 160, 131, 0.3);
+}
+
+.filter-options select option {
+    background: #1a2a2f;
+    color: #fff;
+}
+
+/* Invoice Statistics */
+.invoice-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-item {
+    background: linear-gradient(135deg, rgba(51, 160, 131, 0.1) 0%, rgba(51, 160, 131, 0.05) 100%);
+    border: 1px solid rgba(51, 160, 131, 0.2);
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(51, 160, 131, 0.2);
+    border-color: rgba(51, 160, 131, 0.4);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    font-size: 1.5rem;
+    color: #fff;
+    background: linear-gradient(135deg, #33A083, #2d8a6f);
+}
+
+.stat-info h3 {
+    color: #ccc;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.stat-info p {
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Table Styles */
+.table-container {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    margin-bottom: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 18px 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(51, 160, 131, 0.1);
+}
+
+th {
+    background: linear-gradient(135deg, #33A083, #2d8a6f);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+td {
+    color: #ccc;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+tr:hover {
+    background: rgba(51, 160, 131, 0.1);
+    transform: scale(1.01);
+    transition: all 0.2s ease;
+}
+
+/* Invoice ID */
+.invoice-id {
+    text-align: center;
+}
+
+.id-number {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #33A083;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 5px;
+}
+
+.gstin {
+    color: #999;
+    font-size: 0.7rem;
+    font-family: 'Courier New', monospace;
+}
+
+/* Customer Info */
+.customer-info {
+    max-width: 200px;
+}
+
+.customer-details h4 {
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.contact-info, .location, .address {
+    color: #ccc;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-info i, .location i {
+    color: #33A083;
+    font-size: 0.7rem;
+    width: 12px;
+}
+
+.address {
+    color: #999;
+    font-style: italic;
+}
+
+/* Product Details */
+.product-details {
+    max-width: 180px;
+}
+
+.product-info h4 {
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.price-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.base-price {
+    color: #ccc;
+    font-size: 0.8rem;
+}
+
+.discount-applied {
+    color: #FF6B6B;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Payment Info */
+.payment-info {
+    text-align: center;
+}
+
+.payment-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.total-amount {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #4CAF50;
+}
+
+.payment-status {
+    display: flex;
+    justify-content: center;
+}
+
+.status-badge.paid {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+/* Date & Time */
+.date-time {
+    text-align: center;
+}
+
+.datetime-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.date {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.time {
+    color: #ccc;
+    font-size: 0.8rem;
+}
+
+.arrival {
+    color: #999;
+    font-size: 0.7rem;
+    font-style: italic;
+}
+
+/* Order Status */
+.order-status {
+    text-align: center;
+}
+
+.status-indicator {
+    display: flex;
+    justify-content: center;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    gap: 8px;
+}
+
+.status-badge.delivered {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.status-badge.pending {
+    background: rgba(255, 193, 7, 0.2);
+    color: #FFC107;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.status-badge.cancelled {
+    background: rgba(244, 67, 54, 0.2);
+    color: #F44336;
+    border: 1px solid rgba(244, 67, 54, 0.3);
+}
+
+/* Action Buttons */
+.invoice-actions {
+    text-align: center;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.view-btn, .edit-btn, .delete-btn {
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    min-width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.view-btn {
+    background: linear-gradient(135deg, #33A083, #2d8a6f);
+}
+
+.edit-btn {
+    background: linear-gradient(135deg, #4ECDC4, #44A08D);
+}
+
+.delete-btn {
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+}
+
+.view-btn:hover, .edit-btn:hover, .delete-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Reset Section */
+.reset-section {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.reset-all-btn {
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    color: #fff;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.reset-all-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1a2a2f 0%, #0a1a1f 100%);
+    margin: 5% auto;
+    padding: 0;
+    border: 1px solid rgba(51, 160, 131, 0.3);
+    border-radius: 20px;
+    width: 80%;
+    max-width: 800px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 30px;
+    border-bottom: 1px solid rgba(51, 160, 131, 0.2);
+}
+
+.modal-header h3 {
+    color: #33A083;
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.close {
+    color: #ccc;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close:hover {
+    color: #33A083;
+}
+
+.modal-body {
+    padding: 30px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+/* No Data States */
+.no-data {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.no-data i {
+    font-size: 3rem;
+    color: #33A083;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.no-data p {
+    color: #999;
+    font-size: 1.1rem;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.no-data small {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .invoice-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 1024px) {
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .search-box input {
+        width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    
+    .search-box input {
+        width: 100%;
+    }
+    
+    .filter-options {
+        flex-direction: column;
+    }
+    
+    .filter-options select {
+        width: 100%;
+    }
+    
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    table {
+        min-width: 1000px;
+    }
+    
+    .invoice-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+    }
+}
+
+/* Animation for new invoices */
+.invoice-row {
+    animation: slideInUp 0.5s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Highlight search results */
+.highlight {
+    background: rgba(51, 160, 131, 0.3);
+    color: #fff;
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+/* Filter animations */
+.invoice-row.hidden {
+    display: none;
+    animation: fadeOut 0.3s ease-out;
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Search functionality
+    const searchInput = document.getElementById('invoiceSearch');
+    const invoiceRows = document.querySelectorAll('.invoice-row');
+    
+    searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase().trim();
+        
+        invoiceRows.forEach(row => {
+            const invoiceId = row.querySelector('.id-number').textContent.toLowerCase();
+            const customerName = row.querySelector('.customer-details h4').textContent.toLowerCase();
+            const productTitle = row.querySelector('.product-info h4').textContent.toLowerCase();
+            
+            if (invoiceId.includes(searchTerm) || customerName.includes(searchTerm) || productTitle.includes(searchTerm)) {
+                row.style.display = '';
+                highlightText(row, searchTerm);
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    });
+    
+    // Status filter
+    const statusFilter = document.getElementById('statusFilter');
+    statusFilter.addEventListener('change', function() {
+        const filterValue = this.value;
+        filterInvoices();
+    });
+    
+    // Date filter
+    const dateFilter = document.getElementById('dateFilter');
+    dateFilter.addEventListener('change', function() {
+        const filterValue = this.value;
+        filterInvoices();
+    });
+    
+    // Combined filter function
+    function filterInvoices() {
+        const statusValue = statusFilter.value;
+        const dateValue = dateFilter.value;
+        
+        invoiceRows.forEach(row => {
+            const status = row.dataset.status;
+            const dateCell = row.querySelector('.date').textContent;
+            
+            const statusMatch = !statusValue || status === statusValue;
+            const dateMatch = !dateValue || checkDateFilter(dateCell, dateValue);
+            
+            if (statusMatch && dateMatch) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+    
+    // Date filter helper function
+    function checkDateFilter(dateString, filterType) {
+        const today = new Date();
+        const invoiceDate = new Date(dateString);
+        
+        switch(filterType) {
+            case 'today':
+                return invoiceDate.toDateString() === today.toDateString();
+            case 'week':
+                const weekAgo = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000);
+                return invoiceDate >= weekAgo;
+            case 'month':
+                return invoiceDate.getMonth() === today.getMonth() && 
+                       invoiceDate.getFullYear() === today.getFullYear();
+            default:
+                return true;
+        }
+    }
+    
+    // Highlight search text function
+    function highlightText(row, searchTerm) {
+        if (!searchTerm) return;
+        
+        const invoiceIdCell = row.querySelector('.id-number');
+        const customerNameCell = row.querySelector('.customer-details h4');
+        const productTitleCell = row.querySelector('.product-info h4');
+        
+        // Remove existing highlights
+        invoiceIdCell.innerHTML = invoiceIdCell.textContent;
+        customerNameCell.innerHTML = customerNameCell.textContent;
+        productTitleCell.innerHTML = productTitleCell.textContent;
+        
+        // Add highlights
+        if (invoiceIdCell.textContent.toLowerCase().includes(searchTerm)) {
+            invoiceIdCell.innerHTML = invoiceIdCell.textContent.replace(
+                new RegExp(searchTerm, 'gi'),
+                match => `<span class="highlight">${match}</span>`
+            );
+        }
+        
+        if (customerNameCell.textContent.toLowerCase().includes(searchTerm)) {
+            customerNameCell.innerHTML = customerNameCell.textContent.replace(
+                new RegExp(searchTerm, 'gi'),
+                match => `<span class="highlight">${match}</span>`
+            );
+        }
+        
+        if (productTitleCell.textContent.toLowerCase().includes(searchTerm)) {
+            productTitleCell.innerHTML = productTitleCell.textContent.replace(
+                new RegExp(searchTerm, 'gi'),
+                match => `<span class="highlight">${match}</span>`
+            );
+        }
+    }
+    
+    // Add row hover effects
+    invoiceRows.forEach(row => {
+        row.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.01)';
+            this.style.boxShadow = '0 5px 20px rgba(51, 160, 131, 0.2)';
+        });
+        
+        row.addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1)';
+            this.style.boxShadow = 'none';
+        });
+    });
+    
+    // Add confirmation for delete actions
+    const deleteButtons = document.querySelectorAll('.delete-btn');
+    deleteButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            if (!confirm('Are you sure you want to delete this invoice? This action cannot be undone.')) {
+                e.preventDefault();
+            }
+        });
+    });
+});
+
+// Modal functionality
+function viewInvoiceDetails(invoiceId) {
+    // This function would typically fetch invoice details from the server
+    // For now, we'll show a placeholder modal
+    const modal = document.getElementById('invoiceModal');
+    const modalContent = document.getElementById('modalContent');
+    
+    modalContent.innerHTML = `
+        <div class="invoice-details">
+            <h4>Invoice ID: ${invoiceId}</h4>
+            <p>Detailed invoice information would be loaded here.</p>
+            <p>This could include:</p>
+            <ul>
+                <li>Complete customer details</li>
+                <li>Product specifications</li>
+                <li>Payment breakdown</li>
+                <li>Order timeline</li>
+                <li>Delivery information</li>
+            </ul>
+        </div>
+    `;
+    
+    modal.style.display = 'block';
+}
+
+// Close modal when clicking the X
+document.querySelector('.close').addEventListener('click', function() {
+    document.getElementById('invoiceModal').style.display = 'none';
+});
+
+// Close modal when clicking outside
+window.addEventListener('click', function(event) {
+    const modal = document.getElementById('invoiceModal');
+    if (event.target === modal) {
+        modal.style.display = 'none';
+    }
+});
+
+// Close modal with Escape key
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        document.getElementById('invoiceModal').style.display = 'none';
+    }
+});
+</script>
+{% endblock %}

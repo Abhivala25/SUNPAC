@@ -1,297 +1,633 @@
-<!DOCTYPE html>
+{% extends 'admin_dashboard.html' %}
 {% load static %}
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet"  type="text/css" href="{% static 'adminpage.css' %}">
-    <title>Document</title>
-</head>
-<body>
 
-  <div class="main">
-   <div class="leftt">
-        <div class="button">
-            <img src="{% static 'logo/logo2.svg' %}" alt="" class="profile">
-            <input type="submit" value="Insert product">
-            <a href="/admin_user/"><input type="submit" value="User Records"></a>
-            <a href="/admin_category/"><input type="submit" value="Product Records"></a>
-            <a href="/admin_invoice/"><input type="submit" value="Invoice Records" /></a>
-        </div>
-   </div>
-   <div class="rightt">
-    <div class="ractangle">
-        <form method="POST" enctype="multipart/form-data">
-            {% csrf_token %}
-            <div class="left">
-                <div class="first">
-                    <h2>Add Your Product Details</h2>
-                    <div class="file-upload">
-                        <h2>Choose Your Photo here</h2>
-                        <input type="file" name="pimg" accept="image/*" required id="id_pimg">
+{% block page_title %}Insert Product{% endblock %}
+{% block page_subtitle %}Add new solar products to your inventory{% endblock %}
+
+{% block content %}
+<div class="product-form-section">
+    <h2><i class="fas fa-plus-circle"></i> Add New Product</h2>
+    
+    <form method="POST" enctype="multipart/form-data" class="product-form">
+        {% csrf_token %}
+        
+        <div class="form-grid">
+            <div class="form-section">
+                <h3><i class="fas fa-image"></i> Product Image</h3>
+                <div class="file-upload">
+                    <label for="id_pimg" class="file-upload-label">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Choose Product Photo</span>
+                        <small>Click to select image file</small>
+                    </label>
+                    <input type="file" name="pimg" accept="image/*" required id="id_pimg" class="file-input">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3><i class="fas fa-info-circle"></i> Basic Information</h3>
+                <div class="input-group">
+                    <label for="id_title">Product Title</label>
+                    <input type="text" name="title" id="id_title" placeholder="Enter product title" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="id_description1">Product Description</label>
+                    <textarea name="description1" id="id_description1" placeholder="Describe your product features and benefits" required>No description provided.</textarea>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3><i class="fas fa-cog"></i> Technical Specifications</h3>
+                <div class="specs-grid">
+                    <div class="input-group">
+                        <label for="id_price">Price (₹)</label>
+                        <input type="number" name="price" required placeholder="Enter amount" id="id_price">
                     </div>
-                    <div class="user1">
-                        <h2>Add Your Solar Product Details</h2>
-                        <div class="con1">
-                            <div class="left2">
-                                <h3>Price</h3>
-                                <input type="number" name="price" required placeholder="amount" id="id_price">
-                            </div>
-                            <div class="right2">
-                                <h3>Wattage</h3>
-                                <input type="text" name="wattage" id="id_wattage" placeholder="wattage">
-                            </div>
-                        </div>
-                        <div class="con3">
-                            <div class="left3">
-                                <h3>Voltage</h3>
-                                <input type="text" name="voltage" id="id_voltage" placeholder="voltage">
-                            </div>
-                            <div class="right3">
-                                <h3>Warrenty</h3>
-                                <input type="text" name="warrenty" id="id_warrenty" placeholder="warrenty">
-                            </div>
-                        </div>
+                    
+                    <div class="input-group">
+                        <label for="id_wattage">Wattage</label>
+                        <input type="text" name="wattage" id="id_wattage" placeholder="e.g., 165W, 330W">
                     </div>
-                    <div class="title">
-                        <h3>Title</h3>
-                        <input type="text" name="title" id="id_title" placeholder="title of product">
+                    
+                    <div class="input-group">
+                        <label for="id_voltage">Voltage</label>
+                        <input type="text" name="voltage" id="id_voltage" placeholder="e.g., 12V, 24V">
                     </div>
-                    <div class="description1">
-                        <h3>Description</h3>
-                        <textarea name="description1" required id="id_description1">No description provided.</textarea>
-                    </div>
-                    <div class="productname">
-                        <h3>Product Name</h3>
-                        <div class="radio-container">
-                            <label><input type="radio" name="product_name" value="1"> Solar Panel</label>
-                            <label><input type="radio" name="product_name" value="2"> Solar Heater</label>
-                            <label><input type="radio" name="product_name" value="3"> Inverter</label>
-                            <label><input type="radio" name="product_name" value="4"> Solar Cooker</label>
-                        </div>
-                    </div>
-                    <div class="productbrand">
-                        <h3>Product Brand</h3>
-                        <div class="radio-container1">
-                            <label><input type="radio" name="product_brand" value="5"> luminous</label>
-                            <label><input type="radio" name="product_brand" value="6"> loom</label>
-                            <label><input type="radio" name="product_brand" value="7"> hi-mo</label>
-                        </div>
-                    </div>    
-                    <div class="Discount">
-                        <h3>Discount Product</h3>
-                        <div class="radio-container3">
-                            <label><input type="radio" name="discount" value="8"> 10 %</label>
-                            <label><input type="radio" name="discount" value="9"> 20 %</label>
-                            <label><input type="radio" name="discount" value="10"> 30 %</label>
-                        </div>
-                    </div>
-                    <div class="user">
-                        <h2>Your Contact Details</h2>
-                        <div class="con">
-                            <div class="left1">
-                                <h3>First Name</h3>
-                                <input type="text" name="first_name" id="id_first_name" placeholder="first name">
-                            </div>    
-                            <div class="right1">
-                                <h3>Last Name</h3>
-                                <input type="text" name="last_name" id="id_last_name" placeholder="last name">
-                            </div>
-                        </div>
-                        <div class="con2">
-                            <div class="left2">
-                                <h3>Email</h3>
-                                <input type="email" name="email" id="id_email" placeholder="email">
-                            </div>
-                            <div class="right2">
-                                <h3>Phone</h3>
-                                <input type="number" name="phone" id="phone" placeholder="phone">
-                            </div>
-                        </div>    
-                    </div>
-                    <div class="div1">
-                        <div class="discription">
-                            <h2>Write Description Of Product</h2>
-                            <textarea name="description" required id="id_description">No description provided.</textarea>
-                        </div>
-                    </div>
-                    <div class="btn">
-                        <button type="submit" class="order-btn">Submit</button> 
+                    
+                    <div class="input-group">
+                        <label for="id_warrenty">Warranty</label>
+                        <input type="text" name="warrenty" id="id_warrenty" placeholder="e.g., 25 years">
                     </div>
                 </div>
             </div>
-        </form>
-    </div> 
 
-    <!-- User Records Table -->
-    <div class="userr">
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Phone Number</th>
-                    <th>Password</th>
-                    <th>City</th>
-                    <th>Address</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for user in users %}
-               <form method='POST' action="{% url 'delete_user' %}">
-                    {% csrf_token %}
-                <tr>
-                    <input type="hidden" name="uid" value="{{ user.id }}">
-                    <td>{{ user.id }}</td>
-                    <td>{{ user.name }}</td>
-                    <td>{{ user.email }}</td>
-                    <td>{{ user.phone_number }}</td>
-                    <td>{{ user.password }}</td>
-                    <td>{{ user.city }}</td>
-                    <td>{{ user.address }}</td>
-                    <td><button name="dlt" type="submit">Delete</button></td>
-                    <td><button name="upt" type="submit">Update</button></td>
-                </tr>
-               </form>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+            <div class="form-section">
+                <h3><i class="fas fa-tags"></i> Product Categories</h3>
+                <div class="category-options">
+                    <h4>Product Type</h4>
+                    <div class="radio-container">
+                        <label><input type="radio" name="product_name" value="1"> <i class="fas fa-solar-panel"></i> Solar Panel</label>
+                        <label><input type="radio" name="product_name" value="2"> <i class="fas fa-fire"></i> Solar Heater</label>
+                        <label><input type="radio" name="product_name" value="3"> <i class="fas fa-bolt"></i> Inverter</label>
+                        <label><input type="radio" name="product_name" value="4"> <i class="fas fa-utensils"></i> Solar Cooker</label>
+                    </div>
+                    
+                    <h4>Product Brand</h4>
+                    <div class="radio-container1">
+                        <label><input type="radio" name="product_brand" value="5"> <i class="fas fa-star"></i> Luminous</label>
+                        <label><input type="radio" name="product_brand" value="6"> <i class="fas fa-star"></i> Loom</label>
+                        <label><input type="radio" name="product_brand" value="7"> <i class="fas fa-star"></i> Hi-Mo</label>
+                    </div>
+                    
+                    <h4>Discount Options</h4>
+                    <div class="radio-container3">
+                        <label><input type="radio" name="discount" value="8"> <i class="fas fa-percentage"></i> 10% Off</label>
+                        <label><input type="radio" name="discount" value="9"> <i class="fas fa-percentage"></i> 20% Off</label>
+                        <label><input type="radio" name="discount" value="10"> <i class="fas fa-percentage"></i> 30% Off</label>
+                    </div>
+                </div>
+            </div>
 
-    <!-- Product Records Table -->
-    <div class="category">
-        <table border="1">
+            <div class="form-section">
+                <h3><i class="fas fa-user"></i> Contact Information</h3>
+                <div class="contact-grid">
+                    <div class="input-group">
+                        <label for="id_first_name">First Name</label>
+                        <input type="text" name="first_name" id="id_first_name" placeholder="Enter first name">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="id_last_name">Last Name</label>
+                        <input type="text" name="last_name" id="id_last_name" placeholder="Enter last name">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="id_email">Email</label>
+                        <input type="email" name="email" id="id_email" placeholder="Enter email address">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="id_phone">Phone</label>
+                        <input type="number" name="phone" id="id_phone" placeholder="Enter phone number">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3><i class="fas fa-align-left"></i> Additional Details</h3>
+                <div class="input-group">
+                    <label for="id_description">Detailed Description</label>
+                    <textarea name="description" id="id_description" placeholder="Provide comprehensive product details, specifications, and benefits">No description provided.</textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-save"></i>
+                Add Product
+            </button>
+            <button type="reset" class="reset-btn">
+                <i class="fas fa-undo"></i>
+                Reset Form
+            </button>
+        </div>
+    </form>
+</div>
+
+<!-- Product Records Table -->
+<div class="records-section">
+    <h2><i class="fas fa-box"></i> Product Records</h2>
+    <div class="table-container">
+        <table>
             <thead>
                 <tr>
                     <th>Image</th>
+                    <th>Title</th>
                     <th>Price</th>
                     <th>Wattage</th>
                     <th>Voltage</th>
                     <th>Warranty</th>
-                    <th>Title</th>
-                    <th>Description</th>
-                    <th>Solar Panel</th>
-                    <th>Solar Heater</th>
-                    <th>Inverter</th>
-                    <th>Solar Cooker</th>
-                    <th>Luminous</th>
-                    <th>Loom</th>
-                    <th>Hi-Mo</th>
-                    <th>Discount 10%</th>
-                    <th>Discount 20%</th>
-                    <th>Discount 30%</th>
-                    <th>First Name</th>
-                    <th>Last Name</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Description</th>
+                    <th>Type</th>
+                    <th>Brand</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
                 {% for item in category_list %}
                 <form method='POST' action="{% url 'delete_category' %}">
-                        {% csrf_token %}
+                    {% csrf_token %}
                     <tr>
                         <input type="hidden" name="pid" value="{{ item.id }}">
-                        <td><img src="{{ item.pimg.url }}" alt="Product Image" width="100"></td>
-                        <td>{{ item.price }}</td>
-                        <td>{{ item.wattage }}</td>
-                        <td>{{ item.voltage }}</td>
-                        <td>{{ item.warrenty }}</td>
-                        <td>{{ item.title }}</td>
-                        <td>{{ item.description1 }}</td>
-                        <td>{{ item.solar_panel }}</td>
-                        <td>{{ item.solar_heater }}</td>
-                        <td>{{ item.inverter }}</td>
-                        <td>{{ item.solar_cooker }}</td>
-                        <td>{{ item.luminous }}</td>
-                        <td>{{ item.loom }}</td>
-                        <td>{{ item.hi_mo }}</td>
-                        <td>{{ item.discount_10 }}</td>
-                        <td>{{ item.discount_20 }}</td>
-                        <td>{{ item.discount_30 }}</td>
-                        <td>{{ item.first_name }}</td>
-                        <td>{{ item.last_name }}</td>
-                        <td>{{ item.email }}</td>
-                        <td>{{ item.phone }}</td>
-                        <td>{{ item.description }}</td>
-                        <td><button name="btn" type="submit">Delete</button></td>
-                        <td><button name="upt" type="submit">Update</button></td>
+                        <td>
+                            <div class="product-image">
+                                <img src="{{ item.pimg.url }}" alt="Product Image" width="80" height="80">
+                            </div>
+                        </td>
+                        <td>{{ item.title|default:"N/A" }}</td>
+                        <td>₹{{ item.price|default:"0" }}</td>
+                        <td>{{ item.wattage|default:"N/A" }}</td>
+                        <td>{{ item.voltage|default:"N/A" }}</td>
+                        <td>{{ item.warrenty|default:"N/A" }}</td>
+                        <td>
+                            {% if item.solar_panel %}Solar Panel{% elif item.solar_heater %}Solar Heater{% elif item.inverter %}Inverter{% elif item.solar_cooker %}Solar Cooker{% else %}N/A{% endif %}
+                        </td>
+                        <td>
+                            {% if item.luminous %}Luminous{% elif item.loom %}Loom{% elif item.hi_mo %}Hi-Mo{% else %}N/A{% endif %}
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button name="btn" type="submit" class="delete-btn" title="Delete Product">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                                <button name="upt" type="submit" class="edit-btn" title="Edit Product">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </td>
                     </tr>
                 </form>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-
-    <!-- Invoice Records Section -->
-    {% comment %} <div class="invoice">
-        
-         <form method="POST" action="{% url 'reset_invoice' %}">
-            {% csrf_token %}
-            {% comment %} <button type="submit" style="margin-bottom: 10px;">Reset All Invoices</button> 
-        </form> 
-        <table border="1">
-            <thead>
+                {% empty %}
                 <tr>
-                    <th>ID</th>
-                    <th>Customer</th>
-                    <th>Email</th>
-                    <th>Address</th>
-                    <th>Phone</th>
-                    <th>Payment Mode</th>
-                    <th>Amount</th>
-                    <th>Date</th>
-                    <th>Time</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for invoice in invoice_list %}
-                <tr>
-                    <td>{{ invoice.id }}</td>
-                    <td>{{ invoice.name }}</td>
-                    <td>{{ invoice.email }}</td>
-                    <td>{{ invoice.address }}</td>
-                    <td>{{ invoice.phone }}</td>
-                    <td>{{ invoice.payment_mode }}</td>
-                    <td>{{ invoice.amount }}</td>
-                    <td>{{ invoice.date }}</td>
-                    <td>{{ invoice.time }}</td>
-                    <td>
-                        <form method="POST" action="{% url 'delete_invoice' %}">
-                            {% csrf_token %}
-                            <input type="hidden" name="invoice_id" value="{{ invoice.id }}">
-                            <button type="submit">Delete</button>
-                        </form>
+                    <td colspan="9" class="no-data">
+                        <i class="fas fa-box-open"></i>
+                        <p>No products found. Start by adding your first product!</p>
                     </td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
-    </div> {% endcomment %}
+    </div>
+</div>
 
-   </div>
-  </div>
-  
+<!-- User Records Table -->
+<div class="records-section">
+    <h2><i class="fas fa-users"></i> User Records</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>City</th>
+                    <th>Address</th>
+                    <th>Admin Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <form method='POST' action="{% url 'delete_user' %}">
+                    {% csrf_token %}
+                    <tr>
+                        <input type="hidden" name="uid" value="{{ user.id }}">
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.phone_number }}</td>
+                        <td>{{ user.city }}</td>
+                        <td>{{ user.address }}</td>
+                        <td>
+                            <div class="admin-toggle">
+                                <input type="checkbox" name="is_admin" id="admin_{{ user.id }}" {% if user.is_admin %}checked{% endif %} class="admin-checkbox">
+                                <label for="admin_{{ user.id }}" class="toggle-label">
+                                    <span class="toggle-text">{{ user.is_admin|yesno:"Admin,User" }}</span>
+                                </label>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button name="upt" type="submit" class="edit-btn" title="Update User">
+                                    <i class="fas fa-save"></i>
+                                </button>
+                                <button name="dlt" type="submit" class="delete-btn" title="Delete User">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </form>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="no-data">
+                        <i class="fas fa-users"></i>
+                        <p>No users found.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+/* Additional styles for adminpage specific elements */
+.product-form-section {
+    margin-bottom: 40px;
+}
+
+.product-form-section h2 {
+    color: #33A083;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    font-size: 1.8rem;
+}
+
+.product-form-section h2 i {
+    margin-right: 15px;
+    font-size: 1.5rem;
+}
+
+.form-grid {
+    display: grid;
+    gap: 30px;
+}
+
+.form-section {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(51, 160, 131, 0.2);
+}
+
+.form-section h3 {
+    color: #33A083;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    font-size: 1.3rem;
+}
+
+.form-section h3 i {
+    margin-right: 10px;
+    font-size: 1.1rem;
+}
+
+.form-section h4 {
+    color: #ccc;
+    margin: 20px 0 15px 0;
+    font-size: 1.1rem;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ccc;
+    font-weight: 500;
+}
+
+.specs-grid, .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.file-upload {
+    text-align: center;
+    padding: 40px;
+    border: 2px dashed rgba(51, 160, 131, 0.3);
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.file-upload:hover {
+    border-color: #33A083;
+    background: rgba(51, 160, 131, 0.05);
+}
+
+.file-upload-label {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #ccc;
+}
+
+.file-upload-label i {
+    font-size: 3rem;
+    color: #33A083;
+    margin-bottom: 15px;
+}
+
+.file-upload-label span {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.file-upload-label small {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.file-input {
+    display: none;
+}
+
+.category-options {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.radio-container, .radio-container1, .radio-container3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.radio-container label, .radio-container1 label, .radio-container3 label {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(51, 160, 131, 0.2);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.radio-container label:hover, .radio-container1 label:hover, .radio-container3 label:hover {
+    background: rgba(51, 160, 131, 0.1);
+    border-color: #33A083;
+    transform: translateY(-2px);
+}
+
+.radio-container input[type="radio"], .radio-container1 input[type="radio"], .radio-container3 input[type="radio"] {
+    margin-right: 10px;
+    width: auto;
+    margin-bottom: 0;
+}
+
+.radio-container label i, .radio-container1 label i, .radio-container3 label i {
+    margin-right: 8px;
+    color: #33A083;
+}
+
+.form-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(51, 160, 131, 0.2);
+}
+
+.submit-btn, .reset-btn {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, #33A083, #2d8a6f);
+}
+
+.reset-btn {
+    background: linear-gradient(135deg, #6c757d, #495057);
+}
+
+.submit-btn:hover, .reset-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(51, 160, 131, 0.3);
+}
+
+.records-section {
+    margin-top: 40px;
+}
+
+.records-section h2 {
+    color: #33A083;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    font-size: 1.6rem;
+}
+
+.records-section h2 i {
+    margin-right: 15px;
+    font-size: 1.3rem;
+}
+
+.table-container {
+    overflow-x: auto;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.product-image img {
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.edit-btn, .delete-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    min-width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.edit-btn {
+    background: linear-gradient(135deg, #4ECDC4, #44A08D);
+}
+
+.delete-btn {
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+}
+
+.admin-toggle {
+    display: flex;
+    align-items: center;
+}
+
+.admin-checkbox {
+    display: none;
+}
+
+.toggle-label {
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    background: rgba(255, 193, 7, 0.2);
+    color: #FFC107;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.admin-checkbox:checked + .toggle-label {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+    border-color: rgba(76, 175, 80, 0.3);
+}
+
+.no-data {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.no-data i {
+    font-size: 3rem;
+    color: #33A083;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.no-data p {
+    color: #999;
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .specs-grid, .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .radio-container, .radio-container1, .radio-container3 {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .submit-btn, .reset-btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+}
+</style>
+
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const hlinks = document.querySelectorAll(".nav-link, .nav-link, .profile, .cart .user11");
-        hlinks.forEach(link => {
-            link.addEventListener("click", function () {
-                const url = this.getAttribute('data-url');
-                window.location.href = url
-
-                this.classList.add('clicked');
-
-                setTimeout(() => {
-                    this.classList.remove('clicked');
-                }, 300);
-            })
+document.addEventListener('DOMContentLoaded', function() {
+    // File upload preview
+    const fileInput = document.getElementById('id_pimg');
+    const fileUpload = document.querySelector('.file-upload');
+    
+    fileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                fileUpload.innerHTML = `
+                    <img src="${e.target.result}" alt="Preview" style="max-width: 200px; max-height: 200px; border-radius: 10px; margin-bottom: 15px;">
+                    <p style="color: #33A083; font-weight: 500;">${file.name}</p>
+                    <small style="color: #ccc;">File selected successfully</small>
+                `;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+    
+    // Form validation
+    const form = document.querySelector('.product-form');
+    form.addEventListener('submit', function(e) {
+        const requiredFields = form.querySelectorAll('[required]');
+        let isValid = true;
+        
+        requiredFields.forEach(field => {
+            if (!field.value.trim()) {
+                field.style.borderColor = '#FF6B6B';
+                isValid = false;
+            } else {
+                field.style.borderColor = 'rgba(51, 160, 131, 0.3)';
+            }
         });
-     });
+        
+        if (!isValid) {
+            e.preventDefault();
+            alert('Please fill in all required fields.');
+        }
+    });
+    
+    // Admin toggle functionality
+    const adminCheckboxes = document.querySelectorAll('.admin-checkbox');
+    adminCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            const label = this.nextElementSibling;
+            if (this.checked) {
+                label.textContent = 'Admin';
+                label.style.background = 'rgba(76, 175, 80, 0.2)';
+                label.style.color = '#4CAF50';
+                label.style.borderColor = 'rgba(76, 175, 80, 0.3)';
+            } else {
+                label.textContent = 'User';
+                label.style.background = 'rgba(255, 193, 7, 0.2)';
+                label.style.color = '#FFC107';
+                label.style.borderColor = 'rgba(255, 193, 7, 0.3)';
+            }
+        });
+    });
+});
 </script>
-
-</body>
-</html>
+{% endblock %}
